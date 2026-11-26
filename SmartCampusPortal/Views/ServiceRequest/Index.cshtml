@@ -1,0 +1,85 @@
+@model IEnumerable<SmartCampusPortal.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "Service Requests";
+    var list = Model.ToList();
+    int total = list.Count;
+    int pending = list.Count(x => x.Status == "Pending");
+    int inProgress = list.Count(x => x.Status == "In Progress");
+    int resolved = list.Count(x => x.Status == "Resolved");
+}
+
+<section class="page-hero">
+    <div>
+        <h1>Smart Campus Service Requests</h1>
+        <p>Submit IT, Library, Maintenance, or Transport requests and track live resolution status.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Create New Request</a>
+</section>
+
+<section class="kpi-grid">
+    <div class="kpi-card kpi-indigo">
+        <span class="kpi-label">Total Requests</span>
+        <strong class="kpi-val">@total</strong>
+    </div>
+    <div class="kpi-card kpi-amber">
+        <span class="kpi-label">Pending</span>
+        <strong class="kpi-val">@pending</strong>
+    </div>
+    <div class="kpi-card kpi-blue">
+        <span class="kpi-label">In Progress</span>
+        <strong class="kpi-val">@inProgress</strong>
+    </div>
+    <div class="kpi-card kpi-emerald">
+        <span class="kpi-label">Resolved</span>
+        <strong class="kpi-val">@resolved</strong>
+    </div>
+</section>
+
+<section class="card">
+    <div class="table-responsive">
+        <table class="portal-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Dept.</th>
+                    <th>Service Type</th>
+                    <th>Description</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!list.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="empty-row">No service requests found. Click "Create New Request" to add one.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in list)
+                    {
+                        var statusSlug = item.Status.ToLower().Replace(" ", "-");
+                        var prioritySlug = item.Priority.ToLower();
+                        <tr>
+                            <td>#@item.RequestId</td>
+                            <td class="fw-600">@item.StudentName</td>
+                            <td>@item.Department</td>
+                            <td>@item.ServiceType</td>
+                            <td class="desc-cell">@item.Description</td>
+                            <td><span class="pill pill-priority-@prioritySlug">@item.Priority</span></td>
+                            <td><span class="pill pill-status-@statusSlug">@item.Status</span></td>
+                            <td>@item.RequestDate.ToString("dd-MM-yyyy HH:mm")</td>
+                            <td>
+                                <a asp-action="UpdateStatus" asp-route-id="@item.RequestId" class="btn-link">Update Status</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

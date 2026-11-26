@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Update Status";
+}
+
+<div class="form-shell">
+    <div class="card form-card form-card-sm">
+        <div class="form-head">
+            <h2>Update Request Status</h2>
+            <p>Updating ticket <strong>#@ViewBag.RequestId</strong></p>
+        </div>
+
+        <form asp-action="UpdateStatus" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@ViewBag.RequestId" />
+
+            <div class="form-group">
+                <label for="status">Select New Status</label>
+                <select id="status" name="status" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Update Status</button>
+            </div>
+        </form>
+    </div>
+</div>

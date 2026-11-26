@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Smart Campus Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="portal-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="ServiceRequest" asp-action="Index">
+                <span class="brand-badge">SC</span>
+                <span>Smart Campus Portal</span>
+            </a>
+            <nav class="nav-links">
+                <a asp-controller="ServiceRequest" asp-action="Index">Requests</a>
+                <a asp-controller="ServiceRequest" asp-action="Create" class="nav-cta">+ New Request</a>
+                <a href="/api/ServiceApi" target="_blank" class="nav-api">API JSON</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-wrap">
+        @RenderBody()
+    </main>
+
+    <footer class="container portal-footer">
+        <span>Practical 11 | Smart Campus Service Portal (MVC + Database + API)</span>
+        <span>AVINASH KUMAR | 01CE1523 .NET Technologies</span>
+    </footer>
+</body>
+</html>
